@@ -15,7 +15,7 @@ import random
 
 # Internal project dependencies
 from .courseware import load_course
-from .ils.display import render_ils_fragment
+from .ils.display import ils_context, render_ils, render_ils_fragment
 
 # Edx dependencies
 from lms.djangoapps.courseware.access import has_access
@@ -50,6 +50,11 @@ class EolLearnerProfileFragmentView(EdxFragmentView):
 
         context = self.get_context(request, course_id, course, course_key)
         context['ils_fragment'] = render_ils_fragment(request, course, course_key, is_staff)
+        ils_ctx = ils_context(request, course, course_key, is_staff)
+        context['ils'] = render_ils(ils_ctx)
+        context['survey_completed'] = ils_ctx['survey_completed']
+        context['no_instrument'] = ils_ctx['no_instrument']
+        context['open_survey_on_load'] = request.GET.get('retake') == '1'
         html = render_to_string('eol_learner_profiles/learner_profile_fragment.html', context)
         return Fragment(html)
 

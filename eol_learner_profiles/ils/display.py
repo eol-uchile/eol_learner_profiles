@@ -93,7 +93,7 @@ def ils_context(request, course, course_key, is_staff, page_url=None):
 
 
 # Templates en ``templates/eol_learner_profiles/ils/<parte>.html``.
-ILS_PARTS = ('assets', 'config_button', 'survey', 'config_modal')
+ILS_PARTS = ('assets', 'config_button', 'survey', 'config_modal', 'survey_button')
 
 
 def render_ils(context):

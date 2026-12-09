@@ -1,0 +1,15 @@
+## mako
+## Parte ILS "survey_button". La renderiza ``eol_learner_profiles.ils.display.render_ils``
+## con el contexto de ``ils_context``.
+% if not no_instrument:
+<% is_pending = not survey_completed or render_survey_form %>
+<button type="button" id="eol-lp-survey-open"
+        class="btn btn-primary eol-lp-survey-btn ${'is-pending' if is_pending else ''}"
+        aria-controls="eol-lp-survey-view" aria-expanded="false">
+    % if is_pending:
+        <span class="eol-lp-survey-alert" aria-hidden="true">!</span> Perfil de Aprendizaje
+    % else:
+        Perfil de Aprendizaje
+    % endif
+</button>
+% endif
