@@ -9,11 +9,56 @@
 /* --- Encabezado de la pestaña ------------------------------------------- */
 .eol-lp-header {
     display: flex;
-    justify-content: flex-end;
-    align-items: baseline;
+    justify-content: space-between;
+    align-items: center;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.eol-lp-header-text {
+    flex: 1 1 300px;
+}
+
+.eol-lp-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #002b49;
+}
+
+.eol-lp-subtitle {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.eol-lp-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: none;
+}
+
+.eol-lp-survey-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+}
+
+.eol-lp-survey-alert {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: #ffc107;
+    color: #212529;
+    font-weight: 700;
+    font-size: 0.8rem;
+    line-height: 1;
 }
 
 .eol-lp-config-btn {
