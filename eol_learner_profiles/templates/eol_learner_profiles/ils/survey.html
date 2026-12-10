@@ -77,21 +77,18 @@ def _is_selected(answers, qid, value):
         &larr; Volver a tu progreso
     </button>
     <h1 class="eol-lp-title">${'Perfil de Aprendizaje'}</h1>
-    % if survey_completed:
-    <p class="eol-lp-survey-status">
-        Encuesta respondida
-        % if response_source == 'imported':
-        &middot; <small>reutilizada desde otro de tus cursos</small>
-        % endif
-    </p>
-    % endif
 </header>
 
-<section class="eol-lp-box eol-lp-survey-card ${'is-collapsed' if survey_collapsed else ''}"
-        id="eol-lp-survey">
+<section class="eol-lp-box eol-lp-survey-card" id="eol-lp-survey">
     <div class="eol-lp-survey-head">
+        <h3 class="hd hd-3">${ils_def.name | h}</h3>
+        % if survey_completed and not render_survey_form:
+        <a class="btn btn-primary" href="${page_url}?retake=1">Responder de nuevo</a>
+        % endif
+    </div>
+    
+    <div class="eol-lp-survey-body" id="eol-lp-survey-body">
         <div>
-            <h3 class="hd hd-3">${ils_def.name | h}</h3>
             % if survey_completed:
             <p class="eol-lp-survey-status">
                 Encuesta respondida
