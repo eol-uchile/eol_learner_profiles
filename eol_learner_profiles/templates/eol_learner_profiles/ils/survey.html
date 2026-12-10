@@ -72,6 +72,21 @@ def _is_selected(answers, qid, value):
     </p>
 </section>
 % else:
+<header class="eol-lp-survey-header">
+    <button type="button" class="eol-lp-back-btn" id="eol-lp-survey-close">
+        &larr; Volver a tu progreso
+    </button>
+    <h1 class="eol-lp-title">${'Perfil de Aprendizaje'}</h1>
+    % if survey_completed:
+    <p class="eol-lp-survey-status">
+        Encuesta respondida
+        % if response_source == 'imported':
+        &middot; <small>reutilizada desde otro de tus cursos</small>
+        % endif
+    </p>
+    % endif
+</header>
+
 <section class="eol-lp-box eol-lp-survey-card ${'is-collapsed' if survey_collapsed else ''}"
         id="eol-lp-survey">
     <div class="eol-lp-survey-head">
@@ -90,7 +105,6 @@ def _is_selected(answers, qid, value):
                 aria-expanded="${'false' if survey_collapsed else 'true'}"
                 aria-controls="eol-lp-survey-body">
             <span class="eol-lp-toggle-open">${'Ver / responder de nuevo' if survey_completed else 'Responder encuesta'}</span>
-            <span class="eol-lp-toggle-close">Ocultar</span>
         </button>
     </div>
 

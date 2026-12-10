@@ -65,6 +65,28 @@
     flex: none;
 }
 
+.eol-lp-survey-header {
+    margin-bottom: 1.5rem;
+}
+
+.eol-lp-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #005a9c;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.eol-lp-back-btn:hover {
+    text-decoration: underline;
+}
+
 /* --- Cajas -------------------------------------------------------------- */
 .eol-lp-box {
     background: #ffffff;

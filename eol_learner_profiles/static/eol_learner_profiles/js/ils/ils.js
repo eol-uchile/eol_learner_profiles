@@ -64,7 +64,7 @@
         });
     }
 
-    /* ---- tarjeta de encuesta colapsable ----------------------------- */
+    /* ---- tarjeta de encuesta colapsable (DEPRECADO) ----------------------------- */
     function setupCollapsible() {
         var card = document.getElementById("eol-lp-survey");
         var toggle = card && card.querySelector(".eol-lp-survey-toggle");
@@ -80,6 +80,36 @@
         if (toggle) {
             toggle.addEventListener("click", function () {
                 setCollapsed(!card.classList.contains("is-collapsed"));
+            });
+        }
+    }
+
+    /* ---- toggle entre dashboard y encuesta -------------------------- */
+    /* ---- toggle entre dashboard y encuesta -------------------------- */
+    function setupSurveyToggle() {
+        var openBtn = document.getElementById("eol-lp-survey-open");
+        var closeBtn = document.getElementById("eol-lp-survey-close");
+        var dashboardView = document.getElementById("eol-lp-dashboard-view");
+        var surveyView = document.getElementById("eol-lp-survey-view");
+        if (!dashboardView || !surveyView) { return; }
+
+        function setSurveyVisible(visible) {
+            dashboardView.hidden = visible;
+            surveyView.hidden = !visible;
+            if (openBtn) {
+                openBtn.setAttribute("aria-expanded", String(visible));
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        if (openBtn) {
+            openBtn.addEventListener("click", function () {
+                setSurveyVisible(true);
+            });
+        }
+        if (closeBtn) {
+            closeBtn.addEventListener("click", function () {
+                setSurveyVisible(false);
             });
         }
     }
@@ -108,7 +138,7 @@
 
     onReady(function () {
         setupPagedSurvey();
-        setupCollapsible();
+        setupSurveyToggle();
         setupConfigModal();
     });
 })();

@@ -16,26 +16,26 @@
     ${ ils['assets'] | n }
 
     <div class="eol-lp" id="eol-lp">
-        <header class="eol-lp-header">
-            <div class="eol-lp-header-text">
-                <h1 class="eol-lp-title">Tu progreso en el curso</h1>
-                <p class="eol-lp-subtitle">
-                    % if no_instrument:
-                        Monitorea tu avance respecto al resto del curso.
-                    % elif survey_completed:
-                        Monitorea tu avance respecto al resto del curso. Las recomendaciones están adaptadas a tu perfil de estudio.
-                    % else:
-                        Monitorea tu avance respecto al resto del curso. Contesta la encuesta para adaptar las recomendaciones a tu perfil de estudio.
-                    % endif
-                </p>
-            </div>
-            <div class="eol-lp-header-actions">
-                ${ ils['survey_button'] | n }
-                ${ ils['config_button'] | n }
-            </div>
-        </header>
-
         <div id="eol-lp-dashboard-view" ${'hidden' if open_survey_on_load else ''}>
+            <header class="eol-lp-header">
+                <div class="eol-lp-header-text">
+                    <h1 class="eol-lp-title">Tu progreso en el curso</h1>
+                    <p class="eol-lp-subtitle">
+                        % if no_instrument:
+                            Monitorea tu avance respecto al resto del curso.
+                        % elif survey_completed:
+                            Monitorea tu avance respecto al resto del curso. Las recomendaciones están adaptadas a tu perfil de estudio.
+                        % else:
+                            Monitorea tu avance respecto al resto del curso. Contesta la encuesta para adaptar las recomendaciones a tu perfil de estudio.
+                        % endif
+                    </p>
+                </div>
+                <div class="eol-lp-header-actions">
+                    ${ ils['survey_button'] | n }
+                    ${ ils['config_button'] | n }
+                </div>
+            </header>
+
             <section class="srl-metrics-bar" id="srl-metrics-bar">
                 <p style="color:#888; font-size: 0.9em;">Cargando métricas...</p>
             </section>
