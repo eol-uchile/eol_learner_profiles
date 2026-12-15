@@ -65,10 +65,6 @@
     flex: none;
 }
 
-.eol-lp-survey-header {
-    margin-bottom: 1.5rem;
-}
-
 .eol-lp-back-btn {
     display: inline-flex;
     align-items: center;
@@ -81,6 +77,37 @@
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
+}
+
+.eol-lp-back-btn:hover {
+    text-decoration: underline;
+}
+
+.eol-lp-survey-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.eol-lp-survey-header .eol-lp-title {
+    margin: 0;
+}
+
+.eol-lp-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #005a9c;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
 }
 
 .eol-lp-back-btn:hover {
